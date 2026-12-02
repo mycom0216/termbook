@@ -1,0 +1,12 @@
+[project]
+name = "termbook"
+version = "0.1.0"
+description = "TermBook - 사내 용어집·약어 RAG (근거 인용 + 기권 + 약어 모호성 표시)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+termbook = "termbook.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

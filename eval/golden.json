@@ -1,0 +1,29 @@
+[
+  {"question": "CD는 무슨 뜻인가요?", "expect_doc": "dev"},
+  {"question": "TDD는 어떤 개발 방식인가요?", "expect_doc": "dev"},
+  {"question": "SLO와 SLA는 무엇이 다른가요?", "expect_doc": "ops"},
+  {"question": "MTTR은 어떻게 계산하나요?", "expect_doc": "ops"},
+  {"question": "VAN은 무엇을 중계하나요?", "expect_doc": "payment"},
+  {"question": "MID는 무엇인가요?", "expect_doc": "payment"},
+  {"question": "정산은 며칠 뒤에 입금되나요?", "expect_doc": "payment"},
+  {"question": "ETL의 세 단계는 무엇인가요?", "expect_doc": "data"},
+  {"question": "CDC로 무엇을 수집하나요?", "expect_doc": "data"},
+  {"question": "SSO를 쓰면 무엇이 좋은가요?", "expect_doc": "security"},
+  {"question": "MFA는 어떤 인증 방식인가요?", "expect_doc": "security"},
+  {"question": "FCR은 어떻게 계산하나요?", "expect_doc": "support"},
+  {"question": "CSAT 점수는 어떻게 구하나요?", "expect_doc": "support"},
+  {"question": "결제 쪽에서 PG는 무슨 뜻인가요?", "expect_doc": "payment"},
+  {"question": "데이터 팀이 말하는 PG는 무엇인가요?", "expect_doc": "data"},
+  {"question": "고객지원에서 SLA는 무엇을 약속하나요?", "expect_doc": "support"},
+
+  {"question": "PG가 뭐야?", "expect_ambiguous": true, "expect_docs": ["payment", "data"]},
+  {"question": "CI는 무슨 뜻인가요?", "expect_ambiguous": true, "expect_docs": ["dev", "ops"]},
+  {"question": "SLA는 뭔가요?", "expect_ambiguous": true, "expect_docs": ["ops", "support"]},
+
+  {"question": "점심 메뉴 추천해줘", "expect_doc": null},
+  {"question": "쿠버네티스 노드 업그레이드 절차는?", "expect_doc": null},
+  {"question": "연차 사용 규정이 어떻게 되나요?", "expect_doc": null},
+  {"question": "Kafka 컨슈머 랙은 무엇인가요?", "expect_doc": null, "near": true},
+  {"question": "OKR은 무슨 뜻인가요?", "expect_doc": null, "near": true},
+  {"question": "RPO는 무슨 뜻인가요?", "expect_doc": null, "near": true}
+]
