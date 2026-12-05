@@ -101,6 +101,7 @@ class TestAsk(unittest.TestCase):
         self.assertFalse(a.ambiguous)
         self.assertEqual([c.chunk_id for c in a.citations], ["support#SLA"])
 
+    # 질문이 서로 다른 두 도메인을 명시하면 검색 순위만으로 한 가지 해석을 확정하지 않는지 확인한다.
     def test_two_domains_mentioned_stays_ambiguous(self):
         a = self.mate.ask("결제와 데이터에서 PG는 뭐야?")
         self.assertTrue(a.ambiguous)
