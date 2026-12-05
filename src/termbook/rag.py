@@ -108,6 +108,7 @@ class TermBook:
 
     def ask(self, question: str) -> Answer:
         found = self._known_acronyms(question)
+        # 약어가 여러 도메인에 있는 경우만 별도 규칙으로 해소한다. 문서에 단어가 많이 나온다는 이유만으로 모호한 약어의 뜻을 추측하지 않는다.
         ambiguous = [a for a in found if len(self._domains(a)) > 1]
         if not ambiguous:
             return self._search_answer(question)
@@ -164,9 +165,11 @@ class TermBook:
         if not hits:
             return Answer(question, True, False, ABSTAIN_MSG, 0.0)
         q = tokenize(question)
+        # 최고 순위 문서가 있다는 것과 답할 근거가 충분하다는 것은 다르다. 순위는 상대 점수, 커버리지는 질문 핵심어가 얼마나 실제로 포함됐는지 나타내는 별도 관문이다.
         cov = self._coverage(q, hits[0][0])
         if cov < self.min_coverage:
             return Answer(question, True, False, ABSTAIN_MSG, round(cov, 3))
+        # 인용 목록은 상위 검색 후보를 보여 주고 본문은 더 엄격하게 고른 청크만 담는다. 호출자는 인용에 등장한 모든 문서가 본문에 실렸다고 가정하면 안 된다.
         cites = [Citation(self.chunks[i].id, self.chunks[i].doc,
                           self.chunks[i].heading, round(s, 3)) for i, s in hits]
         shown = [hits[0][0]]

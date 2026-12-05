@@ -35,6 +35,7 @@ def split_markdown(doc: str, text: str) -> list[Chunk]:
     chunks: list[Chunk] = []
     heading, buf, title = "개요", [], ""
 
+    # 다음 제목을 만나기 전에 이전 섹션의 본문을 청크로 확정한다. 반복문이 끝난 뒤에도 호출해 마지막 섹션을 빠뜨리지 않는다.
     def flush() -> None:
         body = "\n".join(buf).strip()
         if body:
@@ -55,6 +56,7 @@ def split_markdown(doc: str, text: str) -> list[Chunk]:
 
 def load_chunks(root: str | Path) -> list[Chunk]:
     out: list[Chunk] = []
+    # 파일 순서가 고정되면 청크 순서도 고정된다. BM25 동점에서는 원래 순서가 유지되므로 재실행 시 같은 순위를 얻는 데 중요하다.
     for p in sorted(Path(root).glob("*.md")):
         out.extend(split_markdown(p.stem, p.read_text(encoding="utf-8")))
     return out

@@ -34,6 +34,7 @@ class BM25:
         self.n = len(docs)
         df: Counter = Counter()
         for c in self.tf:
+            # 문서 빈도(df)는 단어가 나온 문서 수다. 각 문서의 Counter에 같은 단어가 여러 번 있어도 keys()를 쓰므로 df는 그 문서에서 한 번만 증가한다.
             df.update(c.keys())
         self.df = df
 
@@ -44,6 +45,7 @@ class BM25:
 
     def score(self, q_tokens: list[str], i: int) -> float:
         s, tf, dl = 0.0, self.tf[i], self.len[i]
+        # 질문에서 같은 토큰을 반복해도 가중치가 중복되지 않는다. 빈도 보정은 질문이 아니라 각 문서에 나타난 횟수에 적용한다.
         for t in set(q_tokens):
             f = tf.get(t, 0)
             if f:
