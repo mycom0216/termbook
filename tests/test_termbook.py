@@ -89,6 +89,12 @@ class TestAsk(unittest.TestCase):
         self.assertTrue(sla.ambiguous)
         self.assertEqual({c.doc for c in sla.citations}, {"ops", "support"})
 
+    def test_two_explicit_domains_outrank_acronym_context(self):
+        answer = self.mate.ask("결제와 데이터에서 PG는 뭐야? ETL도 알려줘.")
+        self.assertTrue(answer.ambiguous)
+        self.assertEqual({c.chunk_id for c in answer.citations},
+                         {"payment#PG", "data#PG", "data#ETL"})
+
     def test_domain_word_resolves_ambiguity(self):
         a = self.mate.ask("결제 쪽에서 PG는 무슨 뜻인가요?")
         self.assertFalse(a.ambiguous)
