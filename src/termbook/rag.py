@@ -126,7 +126,8 @@ class TermBook:
             cands = self.acronyms[a]
             matched = [c for c in cands
                        if self._mentions_domain(question, c.fields.get("도메인", ""))]
-            if len(matched) != 1:
+            # 명시된 도메인이 둘 이상이면 다른 약어로 하나를 추측하지 않는다.
+            if not matched:
                 matched = [c for c in cands if c.fields.get("도메인", "") in context]
             if len(matched) == 1:
                 chosen[a] = matched[0]
